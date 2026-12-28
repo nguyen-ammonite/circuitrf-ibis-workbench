@@ -6,7 +6,7 @@ IBIS Workbench 0.1.0 uses the [MCP server in circuitRF](https://potatobeanradio.
 
 ## Before the first call
 
-Install the [release](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/tag/v0.1.0) and open **Tools → Plugins → IBIS Library Viewer**. Check the version, origin and command before allowing it. Only the person running circuitRF can grant permission in the application. A denied or missing grant cannot be fixed with another tool call.
+Install the [release](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.0) and open **Tools → Plugins → IBIS Library Viewer**. Check the version, origin and command before allowing it. Only the person running circuitRF can grant permission in the application. A denied or missing grant cannot be fixed with another tool call.
 
 Use the installed circuitRF executable as the server command. Supply `serve`, `--root` and the absolute path to a dedicated, empty working directory as its arguments. Keep the server's standard input open until each reply arrives. The server root sets the scope of host operations. It does not sandbox the plugin process.
 

@@ -8,7 +8,7 @@ IBIS Workbench 是面向 [circuitRF](https://potatobeanradio.github.io/circuitRF
 
 需要 circuitRF 1.11.8 或更高版本、插件 API 5 和 Python 3.11 或更高版本。插件只使用 Python 标准库。
 
-1. 打开 **Settings → Plugins**，粘贴 `https://github.com/nguyen-ammonite/circuitrf-ibis-viewer`，选择 **Install**，再选 `v0.1.0`。也可以把[安装包](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)解压到空目录，用 **Install from Folder…** 选择包含 `plugin.json` 的文件夹。
+1. 打开 **Settings → Plugins**，粘贴 `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`，选择 **Install**，再选 `v0.1.0`。也可以把[安装包](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)解压到空目录，用 **Install from Folder…** 选择包含 `plugin.json` 的文件夹。
 2. 打开 **Tools → Plugins → IBIS Library Viewer**。核对标识 `nguyen-ammonite.ibis-viewer`、版本、来源和启动命令。插件以当前用户权限运行，确认可信后再允许。
 3. 如果宿主找到了较旧的 Python，可以在已激活相应环境的终端里启动 circuitRF，无需修改系统默认解释器。
 

@@ -10,7 +10,7 @@ Use this panel to identify a pin, compare its model choices and inspect the matc
 
 Use [circuitRF](https://potatobeanradio.github.io/circuitRF/) 1.11.8 or later with plugin API 5 and Python 3.11 or later. There are no third-party Python packages to install.
 
-1. In **Settings → Plugins**, enter `https://github.com/nguyen-ammonite/circuitrf-ibis-viewer` and choose **Install**, then `v0.1.0`. For an offline install, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) in an empty folder. Use **Install from Folder…** and choose the directory containing `plugin.json`.
+1. In **Settings → Plugins**, enter `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench` and choose **Install**, then `v0.1.0`. For an offline install, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) in an empty folder. Use **Install from Folder…** and choose the directory containing `plugin.json`.
 2. Open **Tools → Plugins → IBIS Library Viewer**. Review the author, source, version, ID `nguyen-ammonite.ibis-viewer` and launch command. Plugins can access your files with your account's permissions. Allow only a version you trust.
 3. If circuitRF finds an older interpreter, start the host in a terminal session where Python 3.11 or newer is first on the path. The system default can stay as it is.
 

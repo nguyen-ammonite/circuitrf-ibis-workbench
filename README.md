@@ -1,6 +1,6 @@
 ![IBIS Workbench for circuitRF. Version 0.1.0 includes the Library Viewer and an MCP catalog.](docs/images/cover.png)
 
-**[Download v0.1.0](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/tag/v0.1.0) &nbsp; · &nbsp; [User guide](docs/index.md) &nbsp; · &nbsp; [MCP examples](docs/automation.md) &nbsp; · &nbsp; [中文指南](docs/zh-CN.md)
+**[Download v0.1.0](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.0) &nbsp; · &nbsp; [User guide](docs/index.md) &nbsp; · &nbsp; [MCP examples](docs/automation.md) &nbsp; · &nbsp; [中文指南](docs/zh-CN.md)
 
 # IBIS Workbench for circuitRF
 
@@ -12,7 +12,7 @@ This independent plugin inspects text. Version 0.1.0 does not edit the source, p
 
 ## Try a differential receiver
 
-1. In [circuitRF](https://github.com/potatobeanradio/circuitRF/releases), open **Settings → Plugins**. Paste `https://github.com/nguyen-ammonite/circuitrf-ibis-viewer`, choose **Install** and select `v0.1.0`. Alternatively, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) and use **Install from Folder…** on the folder containing `plugin.json`.
+1. In [circuitRF](https://github.com/potatobeanradio/circuitRF/releases), open **Settings → Plugins**. Paste `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`, choose **Install** and select `v0.1.0`. Alternatively, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) and use **Install from Folder…** on the folder containing `plugin.json`.
 2. Open **Tools → Plugins → IBIS Library Viewer**. Verify `nguyen-ammonite.ibis-viewer`, version `0.1.0` and the launch command. Plugins run with your account's permissions. Allow only code you have reviewed and trust.
 3. Leave **IBIS file** empty. Select **Differential Rx**, the `1p+/1n-` pair and an **AMI platform**. Click **Read parameter text** and open **Parameters**.
 
@@ -25,7 +25,7 @@ This independent plugin inspects text. Version 0.1.0 does not edit the source, p
 
 Look for `dfe_mode`. Its default `0` means **Off**, `1` means **Manual** and `2` means **Adaptive**. Both bundled AMI files declare version 5.1, so `Text only / AMI_VERSION` is expected. [How to read the result](docs/examples.md)
 
-**Requirements** &nbsp; circuitRF 1.11.8 or later · Plugin API 5 · Python 3.11 or later · Standard library only. The menu name and package ID above are the ones shipped in v0.1.0.
+**Requirements** &nbsp; circuitRF 1.11.8 or later · Plugin API 5 · Python 3.11 or later · Standard library only. The repository is now called `circuitrf-ibis-workbench`. The original menu name, ZIP filename and plugin ID in v0.1.0 are unchanged.
 
 ## Explore the four examples
 
