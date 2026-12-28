@@ -1,50 +1,65 @@
-# IBIS Library Viewer for circuitRF
+![IBIS Workbench for circuitRF. Version 0.1.0 includes the Library Viewer and an MCP catalog.](docs/images/cover.png)
 
-Inspect a buffer model before you use it. This independent circuitRF panel follows an IBIS pin to its selectable models, paired signals and AMI platform declarations. It can display the parameters in the matching AMI text file. **No model binaries are bundled, opened or executed.**
+**[Download v0.1.0](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/tag/v0.1.0) &nbsp; · &nbsp; [User guide](docs/index.md) &nbsp; · &nbsp; [MCP examples](docs/automation.md) &nbsp; · &nbsp; [中文指南](docs/zh-CN.md)
 
-[Download v0.1.0](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) · [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/tag/v0.1.0) · [Example sources](examples/provenance.json)
+# IBIS Workbench for circuitRF
 
-## Install
+Which model drives this pin? What is the other half of the pair? What does the receiver's DFE setting mean?
 
-Use **circuitRF 1.11.8 or later**, plugin API 5 and **Python 3.11 or later**. The viewer uses the Python standard library.
+**Library Viewer**, the first module of IBIS Workbench, answers those questions inside [circuitRF](https://potatobeanradio.github.io/circuitRF/). Follow a signal through an IBIS file, compare model choices and inspect the declared AMI parameters. A local MCP client can list and filter the same signal catalog.
 
-1. In **Settings → Plugins**, paste `https://github.com/nguyen-ammonite/circuitrf-ibis-viewer` and select **Install**. Choose `v0.1.0`. For a local install, extract the release ZIP into a new folder and select **Install from Folder…**. Choose the directory containing `plugin.json`.
-2. Open **Tools → Plugins → IBIS Library Viewer**. Verify the ID `nguyen-ammonite.ibis-viewer`, version and launch command. Plugins run with your account's permissions. Choose **Allow** only after reviewing the code and trusting its source.
-3. If the host finds an older Python, start circuitRF from a terminal with a supported Python environment activated. No change to the system default is required.
+This independent plugin inspects text. Version 0.1.0 does not edit the source, place a component, simulate a buffer or run AMI code. **No model binaries are included or loaded.**
 
-## Try the receiver example
+## Try a differential receiver
 
-Leave **IBIS file** empty and choose **Differential Rx**. In **Signal / model**, choose the pair starting with `1p`. Select an **AMI platform**, click **Read parameter text** and open **Parameters**. The example has 17 model-specific parameters in addition to its reserved parameters.
+1. In [circuitRF](https://github.com/potatobeanradio/circuitRF/releases), open **Settings → Plugins**. Paste `https://github.com/nguyen-ammonite/circuitrf-ibis-viewer`, choose **Install** and select `v0.1.0`. Alternatively, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-viewer/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) and use **Install from Folder…** on the folder containing `plugin.json`.
+2. Open **Tools → Plugins → IBIS Library Viewer**. Verify `nguyen-ammonite.ibis-viewer`, version `0.1.0` and the launch command. Plugins run with your account's permissions. Allow only code you have reviewed and trust.
+3. Leave **IBIS file** empty. Select **Differential Rx**, the `1p+/1n-` pair and an **AMI platform**. Click **Read parameter text** and open **Parameters**.
 
-The bundled AMI examples declare version 5.1. The status `Text only / AMI_VERSION` is expected. You can inspect their trees, but they do not pass the viewer's stricter metadata checks. No simulation is performed.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/viewer-dark.png">
+  <img alt="Differential Rx walkthrough. The example_rx input pair leads to dfe_mode with values 0, 1 and 2." src="docs/images/viewer.png">
+</picture>
 
-| Example | What to look for |
-| --- | --- |
-| Differential Rx | Three pairs, platform declarations and receiver parameter lists |
-| Differential Tx | Three pairs and four model-specific transmitter parameters |
-| Drive strength | Two alternatives for the same output pin |
-| Single I/O | A single-ended bidirectional buffer with no AMI declaration |
+*Illustrated guide using the [receiver pin table](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs#L37-L51) and [parameter declaration](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ami#L57-L63). The table shows three of the 20 rows.*
 
-## Inspect a local model
+Look for `dfe_mode`. Its default `0` means **Off**, `1` means **Manual** and `2` means **Adaptive**. Both bundled AMI files declare version 5.1, so `Text only / AMI_VERSION` is expected. [How to read the result](docs/examples.md)
 
-1. Choose an `.ibs` file. **Find signal** filters the component, pin, signal, selector or model. A page holds up to 120 choices.
-2. Select a signal. **Selected model** shows the electrical roles for each leg. **AMI declarations** lists the declared filenames and platforms, if present. **Issues** shows parser diagnostics.
-3. Choose a platform first. Then explicitly choose its `.ami` file in **Parameter text** and press **Read parameter text**. The filename must exactly match the declaration and the file must be in the same folder. A matching name and location alone cannot establish that the pair or direction is correct.
+**Requirements** &nbsp; circuitRF 1.11.8 or later · Plugin API 5 · Python 3.11 or later · Standard library only. The menu name and package ID above are the ones shipped in v0.1.0.
 
-The readout shows the first 12 hex digits of each SHA-256 digest after a parameter read. Switching sources, signals, search pages or declarations can clear dependent selections. If the same path contains different parameter text on the next read, the viewer clears the table. Review the change, leave the parameter field empty, press **Refresh**, then select the file again.
+## Explore the four examples
 
-## Scope and data handling
+Each filename links to the original file at the exact revision included in the release.
 
-- The viewer accepts regular local ASCII files up to 1 MiB each. Symbolic links, hard-linked files, Windows reparse points and network share paths are unsupported. Files named in a declaration are never followed automatically.
-- Parsing covers a subset of IBIS 4.x to 7.2 and AMI parameter syntax. Some valid files may be partially displayed or rejected. Long cell values may be shortened. Check **Issues** and the source files before relying on a selection.
-- This is a text inspection tool. It does not certify IBIS compliance, check the electrical model, produce waveforms, place components or run a solver. It makes no network or host calls.
-- To remove the installed copy, close the panel, select it in **Settings → Plugins** and choose **Uninstall**. A linked development copy can be removed with **Unlink**.
+| Example | Try this | Original files | Source and terms |
+| --- | --- | --- | --- |
+| Differential Rx | Verify the direction of the `Tx_1_P` signal | [example_rx.ibs](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs) · [example_rx.ami](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ami) | [ibisami](https://github.com/capn-freako/ibisami) · [BSD-3-Clause](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/LICENSE) |
+| Differential Tx | Read the three `tx_tap_units` range entries | [example_tx.ibs](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ibs) · [example_tx.ami](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ami) | [ibisami](https://github.com/capn-freako/ibisami) · [BSD-3-Clause](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/LICENSE) |
+| Drive strength | Compare `TxFast` and `TxSlow` on pin `A1` | [board.ibs](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs) | [ibis-si](https://github.com/2AMLogic/ibis-si) · [MIT](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/LICENSE) |
+| Single I/O | Find the bidirectional `Linear` model | [linear.ibs](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/linear.ibs) | [ibis-si](https://github.com/2AMLogic/ibis-si) · [MIT](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/LICENSE) |
 
-## Examples and licences
+Thanks to David Banas and Two AM Logic, Inc. for making these fixtures available. The files are examples and carry no device qualification. [Credits and file checks](docs/sources.md) · [Full SHA-256 manifest](examples/provenance.json)
 
-The viewer code and documentation use the [MIT licence](LICENSE). The upstream fixtures retain their original terms and notices.
+## Use the catalog from an agent
 
-- [ibisami](https://github.com/capn-freako/ibisami/tree/74555dd7445b38790d777f23491a39d16bfdc4df/example) provides two differential IBIS cards and two AMI texts under [BSD-3-Clause](examples/ibisami/LICENSE).
-- [ibis-si](https://github.com/2AMLogic/ibis-si/tree/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures) provides the single-ended and selector fixtures under [MIT](examples/ibis-si/LICENSE).
+After you allow the plugin in circuitRF, its built-in MCP server can return a filtered catalog. For example, the following call finds the second pair by its negative-leg signal.
 
-The [provenance record](examples/provenance.json) lists the original URLs and file digests. The examples are test data. They do not represent a qualified device.
+```json
+{
+  "name": "plugin",
+  "arguments": {
+    "action": "run",
+    "id": "nguyen-ammonite.ibis-viewer",
+    "set": ["example=Differential Rx", "search=Tx_2_N"],
+    "output": "rx-pair-2"
+  }
+}
+```
+
+Expect `2p`, `2n`, `example_rx` and `Rx` in `catalog.csv`. Use a fresh output folder. A single run has no previous panel selection, so read AMI parameter rows interactively. [MCP setup, CLI equivalent and verified limits](docs/automation.md)
+
+## Project and host
+
+IBIS Workbench is independently maintained by [nguyen-ammonite](https://github.com/nguyen-ammonite). Its code, artwork and documentation use the [MIT license](LICENSE). The sample files retain their [original notices](docs/sources.md).
+
+We thank the circuitRF team for the open plugin interface and the documentation that made this panel possible. [circuitRF homepage](https://potatobeanradio.github.io/circuitRF/) · [Source repository](https://github.com/potatobeanradio/circuitRF) · [Using plugins](https://potatobeanradio.github.io/circuitRF/reference/plugins.html) · [Writing a plugin](https://potatobeanradio.github.io/circuitRF/reference/writing-plugins.html) · [MCP server](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html)
