@@ -1,0 +1,5 @@
+# Preserve upstream bytes used by the sample integrity checks.
+examples/** -text
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf

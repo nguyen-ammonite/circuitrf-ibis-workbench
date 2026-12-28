@@ -1,0 +1,218 @@
+{
+  "apiVersion": 5,
+  "id": "nguyen-ammonite.ibis-viewer",
+  "name": "IBIS Library Viewer",
+  "version": "0.1.0",
+  "kind": "panel",
+  "summary": "Browse pins and model choices. Inspect AMI parameter text without running algorithms.",
+  "author": "nguyen-ammonite",
+  "license": "MIT",
+  "homepage": "https://github.com/nguyen-ammonite/circuitrf-ibis-viewer",
+  "minCircuitRF": "1.11.8",
+  "run": {
+    "python": {
+      "entry": "panel.py",
+      "requiresPython": ">=3.11"
+    }
+  },
+  "params": [
+    {
+      "name": "example",
+      "label": "Example",
+      "kind": "choice",
+      "options": [
+        "Differential Tx",
+        "Differential Rx",
+        "Drive strength",
+        "Single I/O"
+      ],
+      "default": "Differential Rx",
+      "tip": "Select a bundled open-source example. Clear any selected local file first."
+    },
+    {
+      "name": "file",
+      "kind": "file",
+      "label": "IBIS file",
+      "chars": 21,
+      "optional": true,
+      "extensions": [
+        ".ibs"
+      ],
+      "tip": "Choose a local .ibs text file up to 1 MiB. Clear this field to use an example."
+    },
+    {
+      "name": "search",
+      "label": "Find signal",
+      "kind": "string",
+      "default": "",
+      "chars": 24,
+      "tip": "Match component, pin, signal, selector or buffer name. Changing it clears the selection."
+    },
+    {
+      "name": "page",
+      "label": "Page",
+      "kind": "int",
+      "min": 1,
+      "max": 2000,
+      "default": 1,
+      "tip": "At most 120 choices per page. Change pages to see more."
+    },
+    {
+      "name": "pick",
+      "kind": "int",
+      "label": "Signal / model",
+      "control": "picker",
+      "min": 1,
+      "max": 4096,
+      "default": 1,
+      "chars": 28,
+      "tip": "Choose a signal and buffer on this page. The first entry clears the selection."
+    },
+    {
+      "name": "entry",
+      "label": "AMI platform",
+      "kind": "int",
+      "control": "picker",
+      "min": 1,
+      "max": 1024,
+      "default": 1,
+      "chars": 26,
+      "tip": "Choose a declaration. The viewer never loads the named library."
+    },
+    {
+      "name": "parameterFile",
+      "kind": "file",
+      "label": "Parameter text",
+      "chars": 22,
+      "optional": true,
+      "extensions": [
+        ".ami"
+      ],
+      "tip": "Choose the matching .ami after the platform. Only Read parameter text opens it."
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "kind": "readout"
+    },
+    {
+      "name": "summary",
+      "label": "Selection",
+      "kind": "readout"
+    },
+    {
+      "name": "digest",
+      "label": "File identity",
+      "kind": "readout"
+    }
+  ],
+  "ui": {
+    "title": "IBIS Library Viewer",
+    "size": [
+      1110,
+      670
+    ],
+    "layout": {
+      "split": "horizontal",
+      "sizes": [
+        32,
+        68
+      ],
+      "children": [
+        {
+          "column": [
+            {
+              "group": "IBIS source",
+              "children": [
+                {
+                  "param": "example"
+                },
+                {
+                  "param": "file"
+                },
+                {
+                  "button": "Refresh",
+                  "action": "refresh"
+                }
+              ]
+            },
+            {
+              "group": "Signal",
+              "children": [
+                {
+                  "param": "search"
+                },
+                {
+                  "param": "page"
+                },
+                {
+                  "param": "pick"
+                }
+              ]
+            },
+            {
+              "group": "AMI declaration",
+              "children": [
+                {
+                  "param": "entry"
+                },
+                {
+                  "param": "parameterFile"
+                },
+                {
+                  "button": "Read parameter text",
+                  "action": "readparams"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "column": [
+            {
+              "readout": "status",
+              "as": "text"
+            },
+            {
+              "readout": "digest",
+              "as": "text"
+            },
+            {
+              "readout": "summary",
+              "as": "text"
+            },
+            {
+              "tabs": [
+                {
+                  "title": "Signals",
+                  "view": "catalog",
+                  "kind": "table"
+                },
+                {
+                  "title": "Selected model",
+                  "view": "modes",
+                  "kind": "table"
+                },
+                {
+                  "title": "AMI declarations",
+                  "view": "platforms",
+                  "kind": "table"
+                },
+                {
+                  "title": "Parameters",
+                  "view": "parameters",
+                  "kind": "table"
+                },
+                {
+                  "title": "Issues",
+                  "view": "issues",
+                  "kind": "table"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

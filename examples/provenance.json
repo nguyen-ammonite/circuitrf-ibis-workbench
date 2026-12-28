@@ -1,0 +1,50 @@
+[
+  {
+    "file": "examples/ibis-si/LICENSE",
+    "license": "MIT",
+    "sha256": "721f4ce18acb00e7641fe083b619ca06437aeff9f3ddd13244dd151b55ba4f72",
+    "url": "https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/LICENSE"
+  },
+  {
+    "file": "examples/ibis-si/board.ibs",
+    "license": "MIT",
+    "sha256": "b896cc9c1b5f0fd2762f5138bb0e4976de01c74790429093cd0ef5996c2459ad",
+    "url": "https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs"
+  },
+  {
+    "file": "examples/ibis-si/linear.ibs",
+    "license": "MIT",
+    "sha256": "d8154d55a1a7a075d25beafd3344e8c05cb6820c08925d577d330e5b1c455777",
+    "url": "https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/linear.ibs"
+  },
+  {
+    "file": "examples/ibisami/LICENSE",
+    "license": "BSD-3-Clause",
+    "sha256": "4a3ffbc464c7f31cd75c086b4047728fe9f6a5670ecb5b2ec9c4bffa1daf4225",
+    "url": "https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/LICENSE"
+  },
+  {
+    "file": "examples/ibisami/example_rx.ami",
+    "license": "BSD-3-Clause",
+    "sha256": "6d4038a184cb10af355dbd02b9392258d7e2b3bb9b0cddc211349db66ef80c38",
+    "url": "https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ami"
+  },
+  {
+    "file": "examples/ibisami/example_rx.ibs",
+    "license": "BSD-3-Clause",
+    "sha256": "37b7bf1b6c50fe56c4daaad344de1b3cabe7a7f139ca1b76c4058a943f39fbe9",
+    "url": "https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs"
+  },
+  {
+    "file": "examples/ibisami/example_tx.ami",
+    "license": "BSD-3-Clause",
+    "sha256": "856ffadd5fc29e749557f01c544eceb22e786910c7e89b39ec2657233b8dac34",
+    "url": "https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ami"
+  },
+  {
+    "file": "examples/ibisami/example_tx.ibs",
+    "license": "BSD-3-Clause",
+    "sha256": "909ee7dfebbedbb9378e4114df1ef52c1477ea8579677975bfb727658dae69fb",
+    "url": "https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ibs"
+  }
+]
