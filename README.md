@@ -16,10 +16,9 @@ This independent plugin inspects text. Version 0.1.0 does not edit the source, p
 2. Open **Tools → Plugins → IBIS Library Viewer**. Verify `nguyen-ammonite.ibis-viewer`, version `0.1.0` and the launch command. Plugins run with your account's permissions. Allow only code you have reviewed and trust.
 3. Leave **IBIS file** empty. Select **Differential Rx**, the `1p+/1n-` pair and an **AMI platform**. Click **Read parameter text** and open **Parameters**.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/viewer-dark.png">
-  <img alt="Differential Rx walkthrough. The example_rx input pair leads to dfe_mode with values 0, 1 and 2." src="docs/images/viewer.png">
-</picture>
+[![Differential Rx walkthrough. Pins 1p and 1n, the receiver model and its dfe_mode settings.](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer.png)](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer.png)
+
+[Open full size](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer.png) · [Dark version](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer-dark.png) · [All 20 parameters in the source](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ami)
 
 *Illustrated guide using the [receiver pin table](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs#L37-L51) and [parameter declaration](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ami#L57-L63). The table shows three of the 20 rows.*
 
