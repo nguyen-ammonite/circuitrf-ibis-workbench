@@ -2,7 +2,7 @@
 
 [User guide](index.md) · [MCP and CLI](automation.md) · [Source records](sources.md)
 
-Keep **IBIS file** empty. Each link below opens the source lines at the exact revision used by v0.1.0. These files are teaching examples. No executable model is needed.
+Keep **IBIS file** empty. Each link below opens the source lines at the exact revision used by v0.1.1. These files are teaching examples. No executable model is needed.
 
 ## Differential Rx
 
@@ -38,6 +38,8 @@ Both files show `Text only / AMI_VERSION`. The AMI version and the IBIS version 
 
 ## Drive strength
 
+The [source pin and package](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs#L12-L17) give A1 a resistance of 0.002 ohm, inductance of 2 nH and capacitance of 5 pF. Open [Package RLC](index.md#package-rlc) to see which values come from the pin. Changing models does not duplicate its three rows.
+
 Choose **Drive strength**. In component `Port A`, [pin A1](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs#L16-L18) refers to [selector SetA](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs#L27-L29). Switch **Signal / model** between the two choices and compare **Selected model**.
 
 | Chosen model | Type | Mode | Typ V | First listed |
@@ -51,4 +53,4 @@ Choose **Drive strength**. In component `Port A`, [pin A1](https://github.com/2A
 
 Choose **Single I/O** and `Driver  A  Linear`. The [pin and buffer](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/linear.ibs#L11-L14) give one single-ended signal, `OUT`. The type is `I/O` and the mode is `Tx, Rx`. The [typical voltage](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/linear.ibs#L21) is 3.3 V.
 
-This example and **Drive strength** have no AMI declarations. The electrical model tables remain in the source file. Version 0.1.0 does not solve them.
+This example and **Drive strength** have no AMI declarations. The electrical model tables remain in the source file. Version 0.1.1 does not solve them.

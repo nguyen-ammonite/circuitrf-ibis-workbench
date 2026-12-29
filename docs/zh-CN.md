@@ -2,15 +2,21 @@
 
 [英文指南](index.md) · [四组样例](examples.md) · [MCP 与命令行](automation.md) · [出处及许可](sources.md)
 
-IBIS Workbench 是面向 [circuitRF](https://potatobeanradio.github.io/circuitRF/) 的独立插件项目。首版 0.1.0 提供 **IBIS Library Viewer**，可以查看引脚、差分配对、模型候选和 AMI 参数文本。安装后请按这个英文菜单名查找。
+IBIS Workbench 是面向 [circuitRF](https://potatobeanradio.github.io/circuitRF/) 的独立插件。0.1.1 新增封装参数表。菜单和面板已统一使用 **IBIS Workbench**，自动化命令沿用原插件标识。
 
 ## 安装与启动
 
 需要 circuitRF 1.11.8 或更高版本、插件 API 5 和 Python 3.11 或更高版本。插件只使用 Python 标准库。
 
-1. 打开 **Settings → Plugins**，粘贴 `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`，选择 **Install**，再选 `v0.1.0`。也可以把[安装包](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)解压到空目录，用 **Install from Folder…** 选择包含 `plugin.json` 的文件夹。
-2. 打开 **Tools → Plugins → IBIS Library Viewer**。核对标识 `nguyen-ammonite.ibis-viewer`、版本、来源和启动命令。插件以当前用户权限运行，确认可信后再允许。
+1. 打开 **Settings → Plugins**，粘贴 `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`，选择 **Install**，再选 `v0.1.1`。也可以把[安装包](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.1/circuitrf-ibis-workbench-0.1.1.zip)解压到空目录，用 **Install from Folder…** 选择包含 `plugin.json` 的文件夹。
+2. 打开 **Tools → Plugins → IBIS Workbench**。核对标识 `nguyen-ammonite.ibis-viewer`、版本、来源和启动命令。插件以当前用户权限运行，确认可信后再允许。
 3. 如果宿主找到了较旧的 Python，可以在已激活相应环境的终端里启动 circuitRF，无需修改系统默认解释器。
+
+## 核对封装 RLC
+
+选择 **Drive strength**，打开 **Package RLC**，无需先选模型。A1 的两个驱动选项共用同一组物理引脚参数。[原始文件第 12 至 17 行](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs#L12-L17)按 C、R、L 排列，R 写着 `NA`。因此电阻取第 13 行的封装默认值 0.002 Ω，电感 2 nH 和电容 5 pF 取第 17 行的引脚值。
+
+搜索和翻页会同时更新表格。差分对两脚分别列出。`0` 是明确声明的数值，`--` 表示缺失。引脚值不继承封装的最大、最小值。遇到格式错误、详细封装模型或不支持的互连模型时，请看 **Source** 栏的说明。**Line** 从 1 开始计数。这里只核对简单集总参数，不能由此判断电路可以仿真。
 
 ## 用接收端样例看懂一组差分引脚
 
@@ -37,6 +43,6 @@ IBIS Workbench 是面向 [circuitRF](https://potatobeanradio.github.io/circuitRF
 
 ## 自动化范围
 
-在宿主里允许插件后，circuitRF 的 [MCP 服务](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html)可列出插件、查询说明和筛选引脚目录。把 `Tx_2_N` 作为搜索词会返回第 2 对引脚。首版单次调用不能保持前一次面板选择，读取 AMI 参数仍需在图形界面完成。请为每次运行使用独立输出目录。[命令和返回样例](automation.md)
+在宿主里允许插件后，circuitRF 的 [MCP 服务](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html)可列出插件、查询说明和筛选引脚目录。把 `Tx_2_N` 作为搜索词会返回第 2 对引脚。单次调用不能保持前一次面板选择，读取 AMI 参数仍需在图形界面完成。请为每次运行使用独立输出目录。[命令和返回样例](automation.md)
 
-首版仅检查文本，不修改源文件，不放置原理图器件，不进行电气仿真，也不加载模型动态库。示例用于学习，不代表具体产品。感谢 [circuitRF 项目](https://github.com/potatobeanradio/circuitRF)、[David Banas 的 ibisami](https://github.com/capn-freako/ibisami) 和 [Two AM Logic 的 ibis-si](https://github.com/2AMLogic/ibis-si)。完整来源、文件校验值及各自许可见[引用页](sources.md)。
+当前版本仅检查文本，不修改源文件，不放置原理图器件，不进行电气仿真，也不加载模型动态库。示例用于学习，不代表具体产品。感谢 [circuitRF 项目](https://github.com/potatobeanradio/circuitRF)、[David Banas 的 ibisami](https://github.com/capn-freako/ibisami) 和 [Two AM Logic 的 ibis-si](https://github.com/2AMLogic/ibis-si)。完整来源、文件校验值及各自许可见[引用页](sources.md)。

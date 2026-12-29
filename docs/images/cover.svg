@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="474" viewBox="0 0 1440 474" role="img" aria-labelledby="t d">
-<title id="t">IBIS Workbench for circuitRF, version 0.1.0</title>
-<desc id="d">Two copper and cyan traces leave a stylized package. The viewer links pin and model declarations to AMI parameter text.</desc>
+<title id="t">IBIS Workbench for circuitRF, version 0.1.1</title>
+<desc id="d">Two copper and cyan traces leave a stylized package. Inspect the source of each pin resistance, inductance and capacitance.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0B1427"/><stop offset="0.57" stop-color="#102642"/><stop offset="1" stop-color="#143C51"/></linearGradient>
 <linearGradient id="top" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#365773"/><stop offset="0.32" stop-color="#213E5A"/><stop offset="1" stop-color="#11263E"/></linearGradient>
@@ -226,10 +226,10 @@
 <text x="287" y="82" fill="#79A0B6" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="400" letter-spacing="0" text-anchor="start">/</text>
 <text x="318" y="82" fill="#B7D0E1" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="3" text-anchor="start">PLUGIN</text>
 <text x="64" y="199" fill="#FAFDFF" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="-1.6" text-anchor="start">IBIS Workbench</text>
-<text x="68" y="254" fill="#BCD4E6" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="400" letter-spacing="-0.35" text-anchor="start">Follow a pin to its model and AMI parameters.</text>
+<text x="68" y="254" fill="#BCD4E6" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="400" letter-spacing="-0.35" text-anchor="start">Check pins, package values and AMI parameters.</text>
 <rect x="70" y="324" width="137" height="45" rx="8" fill="#82E9DD"/>
-<text x="138" y="354" fill="#0B2233" font-family="Consolas, monospace" font-size="24" font-weight="700" letter-spacing="0.8" text-anchor="middle">v0.1.0</text>
-<text x="235" y="354" fill="#DBEDF9" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0" text-anchor="start">Library Viewer</text>
+<text x="138" y="354" fill="#0B2233" font-family="Consolas, monospace" font-size="24" font-weight="700" letter-spacing="0.8" text-anchor="middle">v0.1.1</text>
+<text x="235" y="354" fill="#DBEDF9" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0" text-anchor="start">Package RLC</text>
 <circle cx="420" cy="346" r="3" fill="#77AABF" stroke="none" stroke-width="0"/>
 <text x="445" y="354" fill="#DBEDF9" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="600" letter-spacing="0" text-anchor="start">MCP catalog</text>
 <path d="M 70 422 H 584" fill="none" stroke="#5F90A7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>

@@ -1,13 +1,13 @@
 {
   "apiVersion": 5,
   "id": "nguyen-ammonite.ibis-viewer",
-  "name": "IBIS Library Viewer",
-  "version": "0.1.0",
+  "name": "IBIS Workbench",
+  "version": "0.1.1",
   "kind": "panel",
-  "summary": "Browse pins and model choices. Inspect AMI parameter text without running algorithms.",
+  "summary": "Check pin and package RLC values, compare models and inspect AMI text. Read only.",
   "author": "nguyen-ammonite",
   "license": "MIT",
-  "homepage": "https://github.com/nguyen-ammonite/circuitrf-ibis-viewer",
+  "homepage": "https://github.com/nguyen-ammonite/circuitrf-ibis-workbench",
   "minCircuitRF": "1.11.8",
   "run": {
     "python": {
@@ -77,7 +77,7 @@
       "max": 1024,
       "default": 1,
       "chars": 26,
-      "tip": "Choose a declaration. The viewer never loads the named library."
+      "tip": "Choose a declaration. The plugin never loads the named library."
     },
     {
       "name": "parameterFile",
@@ -107,7 +107,7 @@
     }
   ],
   "ui": {
-    "title": "IBIS Library Viewer",
+    "title": "IBIS Workbench",
     "size": [
       1110,
       670
@@ -186,6 +186,11 @@
                 {
                   "title": "Signals",
                   "view": "catalog",
+                  "kind": "table"
+                },
+                {
+                  "title": "Package RLC",
+                  "view": "package",
                   "kind": "table"
                 },
                 {

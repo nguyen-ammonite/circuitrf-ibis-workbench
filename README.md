@@ -1,19 +1,19 @@
-![IBIS Workbench for circuitRF. Version 0.1.0 includes the Library Viewer and an MCP catalog.](docs/images/cover.png)
+![IBIS Workbench 0.1.1 for circuitRF with Package RLC and MCP catalog](docs/images/cover.png)
 
-**[Download v0.1.0](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.0) &nbsp; · &nbsp; [User guide](docs/index.md) &nbsp; · &nbsp; [MCP examples](docs/automation.md) &nbsp; · &nbsp; [中文指南](docs/zh-CN.md)
+**[Download v0.1.1](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.1/circuitrf-ibis-workbench-0.1.1.zip)** &nbsp; · &nbsp; [Release notes and checksum](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.1) &nbsp; · &nbsp; [User guide](docs/index.md) &nbsp; · &nbsp; [MCP examples](docs/automation.md) &nbsp; · &nbsp; [中文指南](docs/zh-CN.md)
 
 # IBIS Workbench for circuitRF
 
-Which model drives this pin? What is the other half of the pair? What does the receiver's DFE setting mean?
+Which package values apply to a pin? Which model drives it? What is the other half of a differential pair?
 
-**Library Viewer**, the first module of IBIS Workbench, answers those questions inside [circuitRF](https://potatobeanradio.github.io/circuitRF/). Follow a signal through an IBIS file, compare model choices and inspect the declared AMI parameters. A local MCP client can list and filter the same signal catalog.
+**IBIS Workbench** follows a pin through its package values, model choices and AMI parameter declarations in [circuitRF](https://potatobeanradio.github.io/circuitRF/). Filter the signal list and inspect the matching pins in the panel or through MCP.
 
-This independent plugin inspects text. Version 0.1.0 does not edit the source, place a component, simulate a buffer or run AMI code. **No model binaries are included or loaded.**
+This independent plugin inspects text. Version 0.1.1 does not edit the source, place a component, simulate a buffer or run AMI code. **No model binaries are included or loaded.**
 
-## Try a differential receiver
+## Install and try a differential receiver
 
-1. In [circuitRF](https://github.com/potatobeanradio/circuitRF/releases), open **Settings → Plugins**. Paste `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`, choose **Install** and select `v0.1.0`. Alternatively, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) and use **Install from Folder…** on the folder containing `plugin.json`.
-2. Open **Tools → Plugins → IBIS Library Viewer**. Verify `nguyen-ammonite.ibis-viewer`, version `0.1.0` and the launch command. Plugins run with your account's permissions. Allow only code you have reviewed and trust.
+1. In [circuitRF](https://github.com/potatobeanradio/circuitRF/releases), open **Settings → Plugins**. Paste `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench`, choose **Install** and select `v0.1.1`. Alternatively, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.1/circuitrf-ibis-workbench-0.1.1.zip) and use **Install from Folder…** on the folder containing `plugin.json`.
+2. Open **Tools → Plugins → IBIS Workbench**. Verify `nguyen-ammonite.ibis-viewer`, version `0.1.1` and the launch command. Plugins run with your account's permissions. Allow only code you have reviewed and trust.
 3. Leave **IBIS file** empty. Select **Differential Rx**, the `1p+/1n-` pair and an **AMI platform**. Click **Read parameter text** and open **Parameters**.
 
 [![Differential Rx walkthrough. Pins 1p and 1n, the receiver model and its dfe_mode settings.](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer.png)](https://raw.githubusercontent.com/nguyen-ammonite/circuitrf-ibis-workbench/85b27ca2e803755025b47220ccaf7fdf542c25d8/docs/images/viewer.png)
@@ -24,7 +24,21 @@ This independent plugin inspects text. Version 0.1.0 does not edit the source, p
 
 Look for `dfe_mode`. Its default `0` means **Off**, `1` means **Manual** and `2` means **Adaptive**. Both bundled AMI files declare version 5.1, so `Text only / AMI_VERSION` is expected. [How to read the result](docs/examples.md)
 
-**Requirements** &nbsp; circuitRF 1.11.8 or later · Plugin API 5 · Python 3.11 or later · Standard library only. The repository is now called `circuitrf-ibis-workbench`. The original menu name, ZIP filename and plugin ID in v0.1.0 are unchanged.
+**Requirements** &nbsp; circuitRF 1.11.8 or later · Plugin API 5 · Python 3.11 or later · Standard library only.
+
+**Upgrading from 0.1.0?** The menu and panel now say **IBIS Workbench**. The ID `nguyen-ammonite.ibis-viewer` stays the same for existing MCP and CLI commands. Check the version when granting permission.
+
+## Check a pin’s package values
+
+Select **Drive strength** and open **Package RLC**. Pin A1 has two buffer choices and just one set of package values. The [source card](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/tests/fixtures/board.ibs#L12-L17) lists the pin columns in **C, R, L** order. Its resistance field reads `NA`, so the table takes R from the component and L and C from the pin.
+
+| A1 | Typical | Min | Max | Source |
+| --- | ---: | ---: | ---: | --- |
+| R | 0.002 Ω | 0.001 Ω | 0.003 Ω | `[Package]` line 13 |
+| L | 2 nH | — | — | `[Pin]` line 17 |
+| C | 5 pF | — | — | `[Pin]` line 17 |
+
+The table follows the current search and page. A differential match shows both pins. Missing corners appear as `--`. [How values are resolved](docs/index.md#package-rlc) · [MCP and CLI](docs/automation.md#package-rlc)
 
 ## Explore the four examples
 
@@ -62,3 +76,7 @@ Expect `2p`, `2n`, `example_rx` and `Rx` in `catalog.csv`. Use a fresh output fo
 IBIS Workbench is independently maintained by [nguyen-ammonite](https://github.com/nguyen-ammonite). Its code, artwork and documentation use the [MIT license](LICENSE). The sample files retain their [original notices](docs/sources.md).
 
 We thank the circuitRF team for the open plugin interface and the documentation that made this panel possible. [circuitRF homepage](https://potatobeanradio.github.io/circuitRF/) · [Source repository](https://github.com/potatobeanradio/circuitRF) · [Using plugins](https://potatobeanradio.github.io/circuitRF/reference/plugins.html) · [Writing a plugin](https://potatobeanradio.github.io/circuitRF/reference/writing-plugins.html) · [MCP server](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html)
+
+## Run the package tests
+
+From the source checkout, use `python -I -B tests/test_package_rlc.py` with Python 3.11 or newer. The tests use only the bundled open examples and in-memory variants.

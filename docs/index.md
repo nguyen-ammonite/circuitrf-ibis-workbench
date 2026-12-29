@@ -1,6 +1,6 @@
 # IBIS Workbench user guide
 
-**Library Viewer · 0.1.0**
+**Version 0.1.1 · Pin and package inspection**
 
 Use this panel to identify a pin, compare its model choices and inspect the matching AMI parameter text. The viewer reads a subset of IBIS 4.x through 7.2 and AMI syntax. It does not certify compliance or compute electrical behavior.
 
@@ -10,11 +10,28 @@ Use this panel to identify a pin, compare its model choices and inspect the matc
 
 Use [circuitRF](https://potatobeanradio.github.io/circuitRF/) 1.11.8 or later with plugin API 5 and Python 3.11 or later. There are no third-party Python packages to install.
 
-1. In **Settings → Plugins**, enter `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench` and choose **Install**, then `v0.1.0`. For an offline install, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) in an empty folder. Use **Install from Folder…** and choose the directory containing `plugin.json`.
-2. Open **Tools → Plugins → IBIS Library Viewer**. Review the author, source, version, ID `nguyen-ammonite.ibis-viewer` and launch command. Plugins can access your files with your account's permissions. Allow only a version you trust.
+1. In **Settings → Plugins**, enter `https://github.com/nguyen-ammonite/circuitrf-ibis-workbench` and choose **Install**, then `v0.1.1`. For an offline install, extract the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.1/circuitrf-ibis-workbench-0.1.1.zip) in an empty folder. Use **Install from Folder…** and choose the directory containing `plugin.json`.
+2. Open **Tools → Plugins → IBIS Workbench**. Review the author, source, version, ID `nguyen-ammonite.ibis-viewer` and launch command. Plugins can access your files with your account's permissions. Allow only a version you trust.
 3. If circuitRF finds an older interpreter, start the host in a terminal session where Python 3.11 or newer is first on the path. The system default can stay as it is.
 
-**IBIS Workbench** is the project name. **IBIS Library Viewer** is the name in the v0.1.0 package. This illustrated guide accompanies the release online. The original ZIP contains its own README.
+**Upgrading from 0.1.0?** Choose **IBIS Workbench** in the menu. Existing commands can keep the ID `nguyen-ammonite.ibis-viewer`. Review the new version when circuitRF asks for permission.
+
+## Package RLC
+
+Open **Package RLC** without picking a model. The rows cover the current **Signals** page. A matching differential pair contributes both pins. Multiple models for a pin share its three rows. Search or turn the page to change the set.
+
+| Field | What to check |
+| --- | --- |
+| Component and Pin | Together they identify a physical pin. |
+| Term and Unit | R in ohms, L in nH, C in pF. |
+| Typ, Min, Max | A zero is a declared value. `--` means unavailable. |
+| Source and Line | Follow the one-based line in the original IBIS file. An unresolved term shows a reason. |
+
+A per-pin number supplies the typical value for that term. The panel leaves its two corners empty. An omitted set of pin fields or an explicit `NA` uses the corresponding `[Package]` declaration. An invalid pin value cannot silently select a default. Column headings determine the order. Uppercase `M` and lowercase `m` have different scale factors.
+
+Keep the **Source** column visible. Duplicate or missing package sections leave the pins unresolved. A detailed package model suppresses this simple table’s values for its component. The presence of an interconnect model group suppresses them for the whole file. These conservative limits avoid claiming a lumped equivalent. A warning counts unresolved terms on this page. The status line may also describe the current model or AMI action.
+
+See the [Drive strength example](examples.md#drive-strength) and the [IBIS Open Forum specification, section 5](https://ibis.org/ver7.1/ver7_1.pdf#page=34). This table reports file declarations. It does not check package topology, apply die or pin measurement locations, add die capacitance, or build a circuit.
 
 ## Follow a receiver pair
 

@@ -12,7 +12,7 @@ IBIS Workbench is an independent plugin for [circuitRF](https://potatobeanradio.
 
 ## Example files
 
-Every link in **Original file** resolves to the exact upstream revision. The copies shipped with v0.1.0 are byte-for-byte identical, including the licenses. The digest column shows the first 12 hex digits. The [machine-readable manifest](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.0/examples/provenance.json) provides the complete SHA-256 values, file paths, licenses and original URLs.
+Every link in **Original file** resolves to the exact upstream revision. The copies shipped with v0.1.1 are byte-for-byte identical, including the licenses. The digest column shows the first 12 hex digits. The [machine-readable manifest](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.1/examples/provenance.json) provides the complete SHA-256 values, file paths, licenses and original URLs.
 
 | Original file | Local folder | License | SHA-256 prefix |
 | --- | --- | --- | --- |
@@ -27,30 +27,30 @@ Every link in **Original file** resolves to the exact upstream revision. The cop
 
 ### ibisami
 
-[David Banas, ibisami](https://github.com/capn-freako/ibisami/tree/74555dd7445b38790d777f23491a39d16bfdc4df) provides the differential transmitter and receiver cards and their AMI text files. The [BSD-3-Clause license](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/LICENSE) carries the 2015 notice. The [Rx](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs#L26) and [Tx](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ibs#L31) cards also carry 2016 notices. The original notices and disclaimers remain in the files and [accompanying license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.0/examples/ibisami/LICENSE).
+[David Banas, ibisami](https://github.com/capn-freako/ibisami/tree/74555dd7445b38790d777f23491a39d16bfdc4df) provides the differential transmitter and receiver cards and their AMI text files. The [BSD-3-Clause license](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/LICENSE) carries the 2015 notice. The [Rx](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs#L26) and [Tx](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_tx.ibs#L31) cards also carry 2016 notices. The original notices and disclaimers remain in the files and [accompanying license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.1/examples/ibisami/LICENSE).
 
 ### ibis-si
 
-[Two AM Logic, Inc., ibis-si](https://github.com/2AMLogic/ibis-si/tree/050072a724ebab563d5c14dee40f1b325083824c/ibis-si) provides the model-selector and linear I/O fixtures. Its [MIT license](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/LICENSE) carries the 2026 notice. The [bundled license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.0/examples/ibis-si/LICENSE) is unchanged.
+[Two AM Logic, Inc., ibis-si](https://github.com/2AMLogic/ibis-si/tree/050072a724ebab563d5c14dee40f1b325083824c/ibis-si) provides the model-selector and linear I/O fixtures. Its [MIT license](https://github.com/2AMLogic/ibis-si/blob/050072a724ebab563d5c14dee40f1b325083824c/ibis-si/LICENSE) carries the 2026 notice. The [bundled license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.1/examples/ibis-si/LICENSE) is unchanged.
 
 These examples are educational. They do not establish device performance, validate library availability or imply endorsement by the authors.
 
 ## File formats
 
-The IBIS Open Forum publishes the specifications corresponding to these examples. See [IBIS 5.1 (PDF)](https://ibis.org/ver5.1/ver5_1.pdf), [IBIS 7.1](https://ibis.org/ver7.1/) and [IBIS 7.2](https://ibis.org/ver7.2/). The version field in a file is a declaration. Library Viewer implements a subset of the formats.
+The IBIS Open Forum publishes the specifications corresponding to these examples. See [IBIS 5.1 (PDF)](https://ibis.org/ver5.1/ver5_1.pdf), [IBIS 7.1](https://ibis.org/ver7.1/) and [IBIS 7.2](https://ibis.org/ver7.2/). [IBIS 7.1, section 5](https://ibis.org/ver7.1/ver7_1.pdf#page=34) describes the package and pin fields. The version field in a file is a declaration. IBIS Workbench implements a subset of the formats.
 
 ## Verify a download
 
-Check the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.0/circuitrf-ibis-viewer-0.1.0.zip) before extracting it. The following PowerShell command prints its SHA-256 digest.
+Check the [release ZIP](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/download/v0.1.1/circuitrf-ibis-workbench-0.1.1.zip) before extracting it. The following PowerShell command prints its SHA-256 digest.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\circuitrf-ibis-viewer-0.1.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\circuitrf-ibis-workbench-0.1.1.zip
 ```
 
 Expected digest for the **installation ZIP** only
 
-`84e1785bbf16911c896b7307219dda997d97c5f6f2ffa27ae4eaa45101116bfe`
+`6f67a20eba683d342ca067319dd88fbab81550a8f7bd5f870fcd62e851b58561`
 
 The automatically generated GitHub source archives have different contents and checksums. After extraction, you can also hash individual files and compare them with `examples/provenance.json`.
 
-The [project MIT license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.0/LICENSE) covers the independently written viewer code, documentation and original illustrations. The upstream sample licenses continue to apply to their files.
+The [project MIT license](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/blob/v0.1.1/LICENSE) covers the independently written viewer code, documentation and original illustrations. The upstream sample licenses continue to apply to their files.

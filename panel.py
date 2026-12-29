@@ -13,18 +13,19 @@ ROOT = Path(__file__).resolve().parent
 
 
 def _readers():
-    """Load the two sibling parsers even in isolated Python mode."""
+    """Load the sibling modules even in isolated Python mode."""
     sys.path.insert(0, str(ROOT))
     try:
         import ibis_inventory
         import ami_text
+        import package_rlc
 
-        return ibis_inventory, ami_text
+        return ibis_inventory, ami_text, package_rlc
     finally:
         sys.path.pop(0)
 
 
-ib, am = _readers()
+ib, am, rlc = _readers()
 # These are the only bundled text inputs, with immutable file identity.
 SAMPLES = {
     "Single I/O": {
@@ -48,7 +49,7 @@ SAMPLES = {
         "ami_sha256": "6d4038a184cb10af355dbd02b9392258d7e2b3bb9b0cddc211349db66ef80c38",
     },
 }
-VIEWS = ("catalog", "modes", "platforms", "parameters", "issues")
+VIEWS = ("catalog", "package", "modes", "platforms", "parameters", "issues")
 MAX_REQUEST = 1024 * 1024
 PAGE = 120
 
@@ -369,6 +370,13 @@ def update(req):
         ["Component", "P / SE", "Signal", "N", "Signal N", "Model", "Model N", "Direction"],
         [q[1] for q in menu],
     )
+    visible = (key[:3] for key, _ in menu)
+    values = list(rlc.rows(db, visible, ib.rlc_value))
+    out["package"] = table(rlc.COLUMNS, values)
+    unresolved = sum(row[4] is None for row in values)
+    if unresolved:
+        display["status"] = "Partial inventory"
+        warn(reply, f"{unresolved} unresolved package terms. Check Source in Package RLC.")
     out["issues"] = table(
         ["Line", "Severity", "Reason"],
         [[x["line"], x["severity"], x["code"]] for x in db["diagnostics"][:256]],

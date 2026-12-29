@@ -2,11 +2,11 @@
 
 [User guide](index.md) · [Worked examples](examples.md) · [Sources](sources.md)
 
-IBIS Workbench 0.1.0 uses the [MCP server in circuitRF](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html). No separate server, account or model API key is required by the plugin. A client can discover the plugin, get its manifest and run a single catalog query. Reading AMI parameter rows requires a selection in the interactive panel.
+IBIS Workbench 0.1.1 uses the [MCP server in circuitRF](https://potatobeanradio.github.io/circuitRF/reference/mcp-server.html). No separate server, account or model API key is required by the plugin. A client can discover the plugin, get its manifest and run a single catalog query. Reading AMI parameter rows requires a selection in the interactive panel.
 
 ## Before the first call
 
-Install the [release](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.0) and open **Tools → Plugins → IBIS Library Viewer**. Check the version, origin and command before allowing it. Only the person running circuitRF can grant permission in the application. A denied or missing grant cannot be fixed with another tool call.
+Install the [release](https://github.com/nguyen-ammonite/circuitrf-ibis-workbench/releases/tag/v0.1.1) and open **Tools → Plugins → IBIS Workbench**. Check the version, origin and command before allowing it. Only the person running circuitRF can grant permission in the application. A denied or missing grant cannot be fixed with another tool call.
 
 Use the installed circuitRF executable as the server command. Supply `serve`, `--root` and the absolute path to a dedicated, empty working directory as its arguments. Keep the server's standard input open until each reply arrives. The server root sets the scope of host operations. It does not sandbox the plugin process.
 
@@ -22,7 +22,7 @@ The examples below show the `params` object of each MCP `tools/call` request, af
 {"name":"plugin","arguments":{"action":"describe","id":"nguyen-ammonite.ibis-viewer"}}
 ```
 
-Look for version `0.1.0`, `headless: true` and `permitted: "allowed"`. A successful description alone does not prove the panel can run. A missing first-run decision produced `plugin.permission.needs-user` in the tested host.
+Look for version `0.1.1`, `headless: true` and `permitted: "allowed"`. A successful description alone does not prove the panel can run. In the 0.1.0 tests, a missing first-run decision produced `plugin.permission.needs-user` in the tested host.
 
 ## Find a pair by its negative leg
 
@@ -38,7 +38,7 @@ Look for version `0.1.0`, `headless: true` and `permitted: "allowed"`. A success
 }
 ```
 
-In the response, check `isError` and `structuredContent.status` first. Read the reported `outputs` for this request. The successful receiver query writes `readouts.json`, `issues.csv` and `catalog.csv`. The catalog contains this one row.
+In the response, check `isError` and `structuredContent.status` first. Read the reported `outputs` for this request. For the receiver query, look for `readouts.json`, `issues.csv`, `catalog.csv` and `package.csv`. The package table contains both pins, each with three rows. The catalog contains the following row.
 
 ```csv
 Component,P / SE,Signal,N,Signal N,Model,Model N,Direction
@@ -46,6 +46,16 @@ Example_Rx,2p,Tx_2_P,2n,Tx_2_N,example_rx,example_rx,Rx
 ```
 
 The source [pin list and pairing](https://github.com/capn-freako/ibisami/blob/74555dd7445b38790d777f23491a39d16bfdc4df/example/example_rx.ibs#L37-L48) explain why a negative-leg search returns both pins. `AMI_DECLARATION_ONLY` in the issues table means a declaration was seen. It does not establish that a library is present.
+
+## Package RLC
+
+Use the same `plugin` call with `example=Drive strength` and a new output directory. Inspect the `package` view in the current result. It follows the same search and page as `catalog` and needs no saved selection. The two A1 model choices yield three rows in total.
+
+```text
+circuitRF plugin run nguyen-ammonite.ibis-viewer --set "example=Drive strength" -o package-check --json
+```
+
+Match rows by `Component`, `Pin` and `Term`. Inspect `Unit` and `Source` before reading `Typ`. For this card expect 0.002 ohm from `[Package]` and 2 nH and 5 pF from `[Pin]`. Treat `--` as unavailable, including both corners of a pin override. A successful request can contain unresolved rows. Read each row’s source, the messages and the outputs from that call.
 
 ## Run the same query in a terminal
 
@@ -55,9 +65,9 @@ Use the [circuitRF command line](https://potatobeanradio.github.io/circuitRF/ref
 circuitRF plugin run nguyen-ammonite.ibis-viewer --set "example=Differential Rx" --set "search=Tx_2_N" -o rx-cli --json
 ```
 
-On Windows with circuitRF 1.11.8, the CLI and MCP produced byte-identical files for the entire receiver catalog, the negative-leg search and `example=Drive strength` with `search=txslow`.
+In the 0.1.0 tests on Windows with circuitRF 1.11.8, the CLI and MCP produced byte-identical files for the entire receiver catalog, the negative-leg search and `example=Drive strength` with `search=txslow`.
 
-## Tested behavior in 0.1.0
+## Earlier host checks in 0.1.0
 
 | Request | Result with circuitRF 1.11.8 |
 | --- | --- |

@@ -119,6 +119,7 @@ _KNOWN = (
     | {"component", "model selector", "model", "submodel", "submodel spec", "end"}
 )
 _CAPTURE = {
+    "package",
     "pin",
     "diff pin",
     "model",
@@ -253,16 +254,19 @@ def _location(db, c, rows):
             _issue(db, c, "LOCATION_DECLARED_ONLY", line, warning=True)
 
 
+def rlc_value(token, column):
+    """Parse one passive declaration in SI. Missing values stay distinct from zero."""
+    if column == "r_pin":
+        # Keep the scale prefix case-sensitive, including M vs m.
+        token = re.sub(r"(?:Ohms?|ohms)$", "ohm", token)
+    return _real(token, {"r_pin": "ohm", "l_pin": "H", "c_pin": "F"}[column])
+
+
 def _field_ok(token, column):
-    # Retain pin metadata only. Wider fields are accepted conservatively as
-    # finite numeric text, with a warning. Never apply overrides here.
     if len(token) > 24:
         return False
     try:
-        if column == "r_pin":
-            # Match number()'s resistance spellings without folding M into m.
-            token = re.sub(r"(?:Ohms?|ohms)$", "ohm", token)
-        _real(token, {"r_pin": "ohm", "l_pin": "H", "c_pin": "F"}[column])
+        rlc_value(token, column)
         return True
     except Rejected:
         return False
@@ -302,6 +306,7 @@ def _pins(db, c, header, rows, ln):
             ref=ref,
             role=role,
             rlc_columns_only=len(fields) == 6,
+            rlc_fields=dict(zip(cols[2:], fields[3:])),
             pair_role=None,
             mate=None,
         )
@@ -627,6 +632,7 @@ def browse(raw, filename):
                     mapping_declared=False,
                     sections=[],
                     locations={},
+                    rlc_defaults=[],
                 )
                 _location(db, active, rows)
             elif key == "model":
@@ -649,6 +655,8 @@ def browse(raw, filename):
                 _pins(db, active, arg, rows, line)
             elif key == "diff pin":
                 _pairs(db, active, arg, rows, line)
+            elif key == "package":
+                active["rlc_defaults"].append((arg, line, rows))
             elif key == "pin mapping":
                 active["mapping_declared"] = True
                 _issue(db, active, "PIN_MAPPING_UNINTERPRETED", line, warning=True)
